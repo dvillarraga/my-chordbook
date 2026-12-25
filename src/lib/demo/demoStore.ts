@@ -1,3 +1,4 @@
+import { parseImportedSongText } from '../../utils/songImport';
 import i18n from '../../i18n';
 import type {
   Band,
@@ -39,9 +40,14 @@ import type { BandLogoAsset } from '../bandLogos';
 import type { SongRecording } from '../songRecordings';
 import { BREAK_ID_PREFIX } from '../setlistBreaks';
 
-const STORAGE_KEY = 'gigboy-demo-store';
+// Keep the upstream fixtures available for the browser smoke tests only.
+const useSamples = import.meta.env.VITE_DEMO_SAMPLES === 'true';
+const STORAGE_KEY = useSamples ? 'gigboy-demo-store' : 'gigboy-songbook-store';
+const charts = import.meta.glob<string>('/songs/**/*.cho', {
+  eager: true, query: '?raw', import: 'default',
+});
 /** Bump when the seeded sample data changes, so returning visitors get the new content. */
-const SEED_VERSION = 7;
+const SEED_VERSION = useSamples ? 7 : `songbook-v2-${import.meta.env.VITE_SONGBOOK_VERSION || 'local'}`;
 const SESSION_KEY = 'gigboy-demo-session';
 const DEMO_USER_ID = 'demo-user';
 const DEMO_BAND_ID = 'demo-band';
@@ -98,7 +104,7 @@ interface TrashEntry {
 }
 
 interface DemoState {
-  seedVersion?: number;
+  seedVersion?: number | string;
   /** Public press-kit share links. Persisted with the rest of the demo so a link opened in a new tab still resolves. */
   pressKitShares?: Array<{ kitId: string; token: string }>;
   user: User;
@@ -514,6 +520,53 @@ function seed(): DemoState {
     role: 'member',
     storageQuotaBytes: 5 * 1024 * 1024 * 1024,
   };
+
+  if (!useSamples) {
+    const timestamp = now();
+    const songs = Object.entries(charts).filter(([, raw]) => raw.trim()).map(([path, raw], sortOrder): Song => {
+      const draft = parseImportedSongText(path, raw);
+      return {
+        // React Router decodes %2F in params. Escape punctuation so the ID stays a single segment.
+        id: 'cho-' + path.slice('/songs/'.length, -4).replace(/[^a-zA-Z0-9-]/gu, c => `_${c.codePointAt(0)?.toString(16)}_`),
+        title: draft.title,
+        artist: draft.artist,
+        composer: draft.composer,
+        lyricist: draft.lyricist,
+        language: draft.language ?? 'en',
+        key: draft.key,
+        capo: draft.capo,
+        tempo: draft.tempo,
+        timeSignature: draft.timeSignature,
+        tags: draft.tags,
+        chordpro: draft.chordpro,
+        sortOrder,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      };
+    });
+    return {
+      seedVersion: SEED_VERSION,
+      user,
+      band: {
+        id: DEMO_BAND_ID,
+        name: 'Songbook',
+        ownerId: user.id,
+        memberIds: [user.id],
+        memberRoles: { [user.id]: 'editor' },
+        memberEmails: { [user.id]: user.email },
+        memberUsernames: { [user.id]: user.username ?? '' },
+        memberFullNames: { [user.id]: user.fullName ?? '' },
+        memberAvatars: {},
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      },
+      songs,
+      songLists: [], setlists: [], riders: [], tours: [], gigs: [],
+      pressKits: [], pressKitImages: [], bandLogos: [], attachments: {},
+      recordings: {}, handNotes: {}, chordVoicings: [], songRevisions: {},
+      recordingComments: {}, trash: [],
+    };
+  }
 
   const songs = seedSongs();
   const songIdByTitle = new Map(songs.map((song) => [song.title, song.id]));

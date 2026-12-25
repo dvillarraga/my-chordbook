@@ -29,7 +29,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `vite build --outDir dist-e2e --logLevel warn && vite preview --outDir dist-e2e --port ${PORT} --strictPort`,
-    env: { VITE_DEMO: 'true', VITE_DEMO_AUTOLOGIN: 'true', VITE_BASE: '/' },
+    env: { VITE_DEMO: 'true', VITE_DEMO_SAMPLES: 'true', VITE_DEMO_AUTOLOGIN: 'true', VITE_BASE: '/' },
     url: `http://localhost:${PORT}`,
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
