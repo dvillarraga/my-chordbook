@@ -912,6 +912,7 @@ export default function SongView({ song, accentColor, bandId }: Props) {
       {activeChord && chordInstrument && (
         <ChordDiagram
           chord={activeChord.chord}
+          chordpro={song.chordpro}
           instrument={chordInstrument}
           anchorRect={activeChord.rect}
           notation={chordNotation}

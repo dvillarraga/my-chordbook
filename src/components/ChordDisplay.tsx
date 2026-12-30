@@ -114,7 +114,7 @@ function assignLineIds(lines: ParsedLine[]): ParsedLine[] {
   return assign(lines);
 }
 
-const METADATA_DIRECTIVES = new Set(['key', 'capo', 'tempo', 'time', 'duration']);
+const METADATA_DIRECTIVES = new Set(['key', 'capo', 'tempo', 'time', 'duration', 'define']);
 
 const SECTION_TYPES = new Set(['verse', 'chorus', 'intro', 'bridge', 'pre_chorus', 'interlude', 'solo', 'outro']);
 

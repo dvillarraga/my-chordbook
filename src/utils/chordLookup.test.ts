@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeChordForLookup } from './chordLookup';
+import { definedGuitarFrets, normalizeChordForLookup } from './chordLookup';
 
 describe('normalizeChordForLookup', () => {
   it('drops the bass note and normalizes enharmonic roots', () => {
@@ -16,5 +16,19 @@ describe('normalizeChordForLookup', () => {
   it('is stable for names already canonical', () => {
     expect(normalizeChordForLookup('F#m')).toBe('F#m');
     expect(normalizeChordForLookup('Dsus4')).toBe('Dsus4');
+  });
+});
+
+describe('definedGuitarFrets', () => {
+  it('keeps capo-relative shapes specific to the named slash chord', () => {
+    const chart = '{capo: 2}\n{define: Am7/D base-fret 1 frets x 0 2 0 1 4}';
+    expect(definedGuitarFrets(chart, 'Am7/D')).toEqual([-1, 0, 2, 0, 1, 4]);
+    expect(definedGuitarFrets(chart, 'Am7')).toBeUndefined();
+    expect(definedGuitarFrets('', 'Am7/D')).toBeUndefined();
+  });
+
+  it('offsets only fretted strings and ignores incomplete diagrams', () => {
+    expect(definedGuitarFrets('{define: C base-fret 3 frets x 1 3 3 3 0}', 'C')).toEqual([-1, 3, 5, 5, 5, 0]);
+    expect(definedGuitarFrets('{define: C frets x 1 3}', 'C')).toBeUndefined();
   });
 });

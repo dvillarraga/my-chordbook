@@ -1,0 +1,99 @@
+{title: Die With a Smile}
+{artist: Lady Gaga & Bruno Mars}
+{capo: 2}
+{key: A}
+{define: Am7/D base-fret 1 frets x 0 0 2 1 4}
+{define: Bm7 base-fret 1 frets x 2 0 2 0 2}
+{define: D/F# base-fret 1 frets 2 0 2 0 3 3}
+{define: G base-fret 1 frets 3 2 0 0 3 3}
+{define: D9sus4 base-fret 1 frets x 0 5 5 5 5}
+{comment: Capo 2. Shapes shown as played. Leave My Capo off.}
+
+{start_of_strum: Practice pattern (4/4)}
+D . D U D U . D U D U . D U D U 
+{end_of_strum}
+
+{comment: Intro}
+| [Gmaj7] / / / | [Cmaj7] / / / |
+
+{start_of_verse: Verse 1}
+[Gmaj7]I, I just woke up from a [Cmaj7]dream
+Where you and I had to say [Gmaj7]goodbye
+And I don't know what it all [Cmaj7]means
+But since I survived, I [Cmaj7]realised
+{end_of_verse}
+
+{start_of_chorus: Pre-Chorus}
+Wherever you go, that's where I'll [Gmaj7]follow
+Nobody's promised [Bm7]tomorrow
+So I'ma love you every night like it's the [Esus4]last night
+Like it's the [E]last night [E]
+{end_of_chorus}
+
+{start_of_chorus: Chorus 1}
+If the [Am7]world was ending,
+[Am7/D]I'd wanna be next to [Bm7]you [Em]
+[Am7]If the party was over
+and [Am7/D]our time on Earth was [Bm7]through [Em]
+I'd wanna [Am7]hold you
+just for a [Am7/D]while and [G] [D/F#] die with a [Em][Bm7]smile
+If the [Am7]world was ending,
+[D9sus4]I'd wanna be next to [Gmaj7]you [Cmaj7]
+{end_of_chorus}
+
+{start_of_verse: Verse 2}
+Ooh, [Gmaj7]lost, lost in the words that we [Cmaj7]scream
+I don't even wanna do this any[Gmaj7]more
+'Cause you already know what you mean to [Cmaj7]me
+And our love's the only war worth fighting [Cmaj7]for
+{end_of_verse}
+
+{start_of_chorus: Pre-Chorus}
+Wherever you go, that's where I'll [Gmaj7]follow
+Nobody's promised [Bm7]tomorrow
+So I'ma love you every night like it's the [Esus4]last night
+Like it's the [E]last night [E]
+{end_of_chorus}
+
+{start_of_chorus: Chorus 1}
+If the [Am7]world was ending,
+[Am7/D]I'd wanna be next to [Bm7]you [Em]
+[Am7]If the party was over
+and [Am7/D]our time on Earth was [Bm7]through [Em]
+I'd wanna [Am7]hold you
+just for a [Am7/D]while and [Bm7]die with a [Em]smile
+If the [Am7]world was ending,
+[Am7/D]I'd wanna be next to [Gmaj7]you [Cmaj7]
+{end_of_chorus}
+
+{start_of_chorus: Post-Chorus}
+Right next to [Gmaj7]you
+Next to [Cmaj7]you
+Right next to [Gmaj7]you
+Oh-oh, oh
+{end_of_chorus}
+
+{comment: Instrumental ×2}
+[Am7]   [Am7/D]   [Bm7]   [Em]
+
+{start_of_chorus: Chorus 2}
+If the [Am7]world was ending,
+[Am7/D]I'd wanna be next to [Bm7]you [Em]
+[Am7]If the party was over
+and [Am7/D]our time on Earth was [Bm7]through [Em]
+I'd wanna [Am7]hold you
+just for a [Am7/D]while
+and [G]die [D/F#]with a [Em]smile [Bm7]
+If the [Am7]world was ending,
+[Am7/D]I'd wanna be next to [G]you [Am]
+{end_of_chorus}
+
+{start_of_chorus: Refrain}
+If the [Am7]world was ending,
+[Am7/D]I'd wanna be next to [Gmaj7]you
+{end_of_chorus}
+
+{start_of_chorus: Post-Chorus}
+[Cmaj7]Ooh
+I'd wanna be next to [Gmaj7]you
+{end_of_chorus}

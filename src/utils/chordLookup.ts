@@ -62,3 +62,19 @@ export function normalizeChordBassForLookup(chord: string): string | undefined {
   const root = `${match[1].toUpperCase()}${match[2]}`;
   return ROOT_LOOKUP_ALIAS[root] ?? root;
 }
+
+/** Read a six-string ChordPro definition, retaining the exact slash bass. */
+export function definedGuitarFrets(chart: string | undefined, chord: string): number[] | undefined {
+  if (!chart) return undefined;
+  for (const line of chart.split('\n')) {
+    const match = /^\{define:\s*(\S+)\s+(?:base-fret\s+([1-9]\d?)\s+)?frets\s+([^}]+)\}$/.exec(line.trim());
+    if (!match || match[1] !== chord) continue;
+    const frets = match[3].trim().split(/\s+/);
+    if (frets.length !== 6 || !frets.every(fret => /^(x|\d{1,2})$/i.test(fret))) continue;
+    const offset = Number(match[2] ?? 1) - 1;
+    return frets.map(fret => {
+      if (fret.toLowerCase() === 'x') return -1;
+      return Number(fret) === 0 ? 0 : Number(fret) + offset;
+    });
+  }
+}

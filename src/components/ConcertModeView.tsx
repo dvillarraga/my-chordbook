@@ -2601,6 +2601,7 @@ export default function ConcertModeView({
       {activeChord && chordInstrument && (
         <ChordDiagram
           chord={activeChord.chord}
+          chordpro={currentSong.chordpro}
           instrument={chordInstrument}
           anchorRect={activeChord.rect}
           onClose={() => setActiveChord(null)}

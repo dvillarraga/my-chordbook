@@ -5,6 +5,11 @@
 <h1 align="center">Gigboy</h1>
 
 <p align="center">
+  I use this fork of <a href="https://github.com/blindpassasjer/gigboy">Gigboy</a> only to store
+  <a href="https://dvillarraga.github.io/gigboy/"><strong>my personal songbook</strong></a>.
+</p>
+
+<p align="center">
   <strong>The songbook and gig-prep app for bands who'd rather own their data than rent it.</strong>
 </p>
 

@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { GUITAR_CHORDS } from '../data/guitarChords';
 import { UKULELE_CHORDS } from '../data/ukuleleChords';
-import { normalizeChordForLookup, normalizeChordBassForLookup } from '../utils/chordLookup';
+import { definedGuitarFrets, normalizeChordForLookup, normalizeChordBassForLookup } from '../utils/chordLookup';
 import { checkVoicingAgainstChordName } from '../utils/chordVoicingCheck';
 import { convertChordNotation, type ChordNotation } from '../utils/chordParser';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +20,8 @@ interface Props {
   notation?: ChordNotation;
   /** Band's custom fingering for this chord (fret-per-string), overriding the built-in. */
   voicingOverride?: number[];
+  /** Song-specific ChordPro guitar definitions. */
+  chordpro?: string;
   /** When true, show the "Edit voicing" control (guitar/ukulele only). */
   canEditVoicing?: boolean;
   /** Persist a custom voicing for this chord. */
@@ -497,6 +499,7 @@ export default function ChordDiagram({
   onClose,
   notation = 'anglo',
   voicingOverride,
+  chordpro,
   canEditVoicing = false,
   onSaveVoicing,
   onResetVoicing,
@@ -561,6 +564,7 @@ export default function ChordDiagram({
   const slashKey = bassNote ? `${normalized}/${bassNote}` : undefined;
   const fretInstrument = instrument === 'ukulele' ? 'ukulele' : 'guitar';
   const guitarFrets = (instrument === 'guitar' ? voicingOverride : undefined)
+    ?? definedGuitarFrets(chordpro, chord)
     ?? (slashKey ? GUITAR_CHORDS[slashKey] : undefined)
     ?? GUITAR_CHORDS[normalized];
   const ukuleleFrets = (instrument === 'ukulele' ? voicingOverride : undefined)
