@@ -2,6 +2,7 @@
 {artist: Lady Gaga & Bruno Mars}
 {capo: 2}
 {key: A}
+{meta: reference https://www.youtube.com/watch?v=feFsWfKETbs}
 {define: Am7/D base-fret 1 frets x 0 0 2 1 4}
 {define: Bm7 base-fret 1 frets x 2 0 2 0 2}
 {define: D/F# base-fret 1 frets 2 0 2 0 3 3}

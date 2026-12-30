@@ -7,6 +7,7 @@ import TabDisplay from './TabDisplay';
 import StrumDisplay from './StrumDisplay';
 import { uniqueChords } from '../utils/strumParser';
 import { describePause, parsePause, SCROLL_HOLD_DIRECTIVE } from '../utils/scrollPause';
+import { parseSongMedia } from '../utils/songMedia';
 import { Pause } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -209,6 +210,17 @@ function LineRenderer({
 
   if (line.type === 'directive') {
     const dir = line.directive!;
+    if (dir === 'meta') {
+      const url = line.directiveValue?.match(/^reference\s+(https?:\/\/\S+)$/i)?.[1];
+      const media = url && parseSongMedia(url);
+      if (media) {
+        return (
+          <a href={media.originalUrl} target="_blank" rel="noopener noreferrer">
+            {media.provider === 'youtube' ? 'YouTube' : 'Spotify'} ↗
+          </a>
+        );
+      }
+    }
     if (dir === 'title') return hideMetaDirectives ? null : <h2 className="song-title-directive">{line.directiveValue}</h2>;
     if (dir === 'subtitle' || dir === 'artist')
       return hideMetaDirectives ? null : <p className="song-subtitle-directive">{line.directiveValue}</p>;

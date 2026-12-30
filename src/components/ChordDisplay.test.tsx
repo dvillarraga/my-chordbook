@@ -62,3 +62,15 @@ describe('ChordDisplay lyrics / chords visibility', () => {
     expect(lyrics(container)).toContain('Hello');
   });
 });
+
+describe('ChordDisplay song references', () => {
+  afterEach(cleanup);
+
+  it('links to the supplied video in a new tab', () => {
+    const url = 'https://www.youtube.com/watch?v=feFsWfKETbs';
+    const { getByRole } = render(<ChordDisplay chordpro={`{meta: reference ${url}}`} />);
+    const link = getByRole('link', { name: /YouTube/ });
+    expect(link.getAttribute('href')).toBe(url);
+    expect(link.getAttribute('target')).toBe('_blank');
+  });
+});
