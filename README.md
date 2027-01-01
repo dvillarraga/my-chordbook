@@ -6,7 +6,7 @@
 
 <p align="center">
   I use this fork of <a href="https://github.com/blindpassasjer/gigboy">Gigboy</a> only to store
-  <a href="https://dvillarraga.github.io/gigboy/"><strong>my personal songbook</strong></a>.
+  <a href="https://dvillarraga.github.io/my-chordbook/"><strong>my personal songbook</strong></a>.
 </p>
 
 <p align="center">

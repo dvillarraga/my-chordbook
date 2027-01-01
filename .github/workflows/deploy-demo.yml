@@ -36,7 +36,7 @@ jobs:
           VITE_DEMO: 'true'
           VITE_DEMO_AUTOLOGIN: 'true'
           VITE_SONGBOOK_VERSION: ${{ hashFiles('songs/**/*.cho') }}
-          VITE_BASE: /gigboy/
+          VITE_BASE: /${{ github.event.repository.name }}/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
